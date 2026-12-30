@@ -64,6 +64,7 @@ include:
 exclude:
   - vendor
   - node_modules
+  - docs
 
 # Third-party libraries (CDN URLs for al-folio theme)
 third_party_libraries:
