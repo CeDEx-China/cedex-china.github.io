@@ -3,6 +3,15 @@ title: Seminars
 permalink: /seminars/
 nav: true
 nav_order: 4
+nav_title: Events
+dropdown: true
+children:
+  - title: Seminars
+    permalink: /seminars/
+  - title: Conference
+    permalink: "https://cedex-china.github.io/conference/"
+  - title: Summer School
+    permalink: /summer-school/
 ---
 
 CeDEx China runs a regular Brown Bag seminar series during teaching semesters (typically 12:30–14:00).

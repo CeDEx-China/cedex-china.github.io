@@ -1,11 +1,10 @@
 ---
 title: Summer School
 permalink: /summer-school/
-nav: true
-nav_order: 7
+nav: false
 ---
 
-CeDEx China and the School of Economics at UNNC run two summer school programmes.
+The pages below describe the 2026 summer school programmes, held from 15 June to 3 July 2026. Registration has closed. Information about future programmes will be published when available.
 
 {% for program in site.data.summer_schools %}
 ### {{ program.name }}
@@ -14,8 +13,6 @@ CeDEx China and the School of Economics at UNNC run two summer school programmes
 
 {{ program.description }}
 
-[Programme details and registration]({{ program.link }})
+[2026 programme archive]({{ program.link }})
 
 {% endfor %}
-
-To update programme content, edit _data/summer_schools.yml in the repository.
