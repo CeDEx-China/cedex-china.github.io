@@ -221,6 +221,27 @@
   body.sticky-bottom-footer > [role="main"] {
     flex: 1 0 auto;
   }
+
+  /* Content links: visible affordance without relying on colour or hover */
+  .post article a {
+    text-decoration: underline;
+    text-underline-offset: 0.16em;
+    text-decoration-thickness: 0.08em;
+  }
+  .post article a:hover,
+  .post article a:focus-visible {
+    text-decoration-thickness: 0.12em;
+  }
+
+  /* Keyboard focus indicator */
+  .post article a:focus-visible,
+  #navbar .nav-link:focus-visible,
+  #navbar .navbar-brand:focus-visible,
+  #navbar .navbar-toggler:focus-visible,
+  #navbar .dropdown-item:focus-visible {
+    outline: 2px solid var(--global-theme-color);
+    outline-offset: 2px;
+  }
 </style>
 
 <header>
