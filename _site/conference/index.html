@@ -112,53 +112,177 @@
   <body class=" sticky-bottom-footer">
     <!-- Header -->
     <style>
-  /* Always reserve scrollbar gutter space to prevent layout shift on page transitions */
-  html {
-    overflow-y: scroll; /* fallback for older browsers */
-    scrollbar-gutter: stable; /* modern: reserves space without forcing visible track */
+  :root {
+    --global-code-bg-color: rgba(16, 38, 59, 0.05);
+    --global-text-color: #10263b;
+    --global-text-color-light: #5f6e7c;
+    --global-theme-color: #10263b;
+    --global-hover-color: #10263b;
+    --global-hover-text-color: #ffffff;
+    --global-footer-bg-color: #10263b;
+    --global-footer-text-color: #ffffff;
+    --global-footer-link-color: #ffffff;
+    --global-divider-color: #d7dfe5;
   }
 
-  /* ── Typography ──────────────────────────────────────────────────────────
-     Inter for UI/body (optimised screen legibility), Georgia for long prose.
-     Font stack follows system-ui best practice with Inter as first web font.
-  ── */
-  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+  html {
+    scrollbar-gutter: stable;
+  }
 
+  /* ── Typography ────────────────────────────────────────────────────────── */
   body {
-    font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
-                 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-    font-size: 1rem;           /* 16px base */
-    font-weight: 400;          /* Regular — Inter 400 is readable at 16px+ */
-    line-height: 1.7;          /* comfortable reading rhythm */
-    font-synthesis: none;      /* prevent browser from faking bold/italic */
+    font-family: Roboto, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+                 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.7;
+    font-synthesis: none;
     font-feature-settings: 'kern' 1, 'liga' 1;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
   }
 
-  /* Headings: SemiBold with tight tracking */
   body h1, body h2, body h3, body h4, body h5, body h6 {
     line-height: 1.25;
     font-weight: 600;
     letter-spacing: -0.01em;
   }
 
+  
+
+  .home-hero {
+    height: clamp(10rem, 25vw, 15rem);
+    margin: 0 0 1.25rem;
+    overflow: hidden;
+    border-radius: 0.5rem;
+  }
+  .home-hero img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 40%;
+  }
+  .home-intro {
+    margin: 0 0 1.25rem;
+    font-size: 1.125rem;
+  }
+  .home-section {
+    min-width: 0;
+  }
+  .home-section h2 {
+    margin-bottom: 0.5rem;
+  }
+  .home-columns,
+  .home-supporting-info {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem 2rem;
+  }
+  .home-links {
+    margin: 0;
+    padding-left: 1.25rem;
+  }
+  .home-link-group {
+    font-weight: 500;
+  }
+  .home-event-links {
+    margin: 0.15rem 0 0;
+    padding-left: 1rem;
+  }
+  .home-supporting-info {
+    margin-top: 1.25rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--global-divider-color, #ddd);
+  }
+  .home-supporting-info p {
+    margin-bottom: 0;
+  }
+  .site-brand {
+    display: inline-flex;
+    align-items: center;
+    height: 2.75rem;
+    gap: 0.6rem;
+  }
+  #navbar .navbar-brand.site-brand {
+    margin-bottom: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    line-height: 1;
+  }
+  .site-brand img {
+    display: block;
+    width: auto;
+    height: 100%;
+    object-fit: contain;
+  }
+  .site-brand-cedex {
+    max-width: 10.5rem;
+    transform: translateY(2px);
+  }
+  .site-brand-divider {
+    height: 1.5rem;
+    border-left: 1px solid var(--global-divider-color);
+  }
+  .site-brand-unnc {
+    max-width: 9rem;
+  }
+  #navbar.navbar {
+    padding-top: 0.25rem;
+    padding-bottom: 0.25rem;
+  }
+  @media (max-width: 575.98px) {
+    .home-columns,
+    .home-supporting-info {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+    .site-brand {
+      height: 2rem;
+      gap: 0.4rem;
+    }
+    .site-brand-cedex {
+      max-width: 7.5rem;
+    }
+    .site-brand-unnc {
+      max-width: 6rem;
+    }
+  }
+
   /* ── Navbar alignment ────────────────────────────────────────────────── */
   #navbar .navbar-collapse {
     justify-content: flex-end;
-    text-align: right;
   }
   #navbar .navbar-nav {
     margin-left: auto;
   }
+  #navbar .navbar-nav > .nav-item {
+    width: clamp(4.25rem, 10vw, 6.5rem);
+  }
+  #navbar .navbar-nav > .nav-item > .nav-link {
+    width: 100%;
+    padding-right: 0.75rem;
+    padding-left: 0.75rem;
+    text-align: center;
+  }
+  #navbar .navbar-nav .dropdown-menu {
+    width: 100%;
+    min-width: 100%;
+  }
+  #navbar .navbar-nav .dropdown-item {
+    padding: 0.4rem 0.5rem;
+    font-size: 0.75rem;
+    line-height: 1.35;
+    white-space: nowrap;
+  }
   @media (max-width: 575.98px) {
-    #navbar .navbar-collapse {
-      text-align: left;
-    }
     #navbar .navbar-nav {
       margin-left: 0;
       align-items: flex-start;
+      width: 100%;
+    }
+    #navbar .navbar-nav > .nav-item {
       width: 100%;
     }
   }
@@ -203,8 +327,10 @@
   <!-- Nav Bar -->
   <nav id="navbar" class="navbar navbar-light navbar-expand-sm sticky-top" role="navigation">
     <div class="container">
-      <a class="navbar-brand title " href="/people/">
-        CeDEx China
+      <a class="navbar-brand title site-brand" href="/" aria-label="CeDEx China home">
+        <img class="site-brand-cedex" src="/assets/img/cedex-logo-proposed.png" alt="">
+        <span class="site-brand-divider" aria-hidden="true"></span>
+        <img class="site-brand-unnc" src="/assets/img/unnc-logo.png" alt="">
       </a>
       <!-- Navbar Toggle -->
       <button
@@ -222,7 +348,7 @@
         <span class="icon-bar bottom-bar"></span>
       </button>
 
-      <div class="collapse navbar-collapse text-right" id="navbarNav">
+      <div class="collapse navbar-collapse" id="navbarNav">
         <ul class="navbar-nav ml-auto flex-nowrap">
           
           
@@ -240,10 +366,14 @@
             
           
             
+          
+            
+          
+            
               
                 
                 <li class="nav-item ">
-                  <a class="nav-link"  href="/people/">People
+                  <a class="nav-link" target="_blank" rel="noopener noreferrer" href="https://unnc.globalimpact.cn/en/organisations/centre-for-decision-research-and-experimental-economics-china/persons/">People
                     
                   </a>
                 </li>
@@ -254,7 +384,7 @@
               
                 
                 <li class="nav-item ">
-                  <a class="nav-link"  href="/research/">Research
+                  <a class="nav-link" target="_blank" rel="noopener noreferrer" href="https://unnc.globalimpact.cn/en/organisations/centre-for-decision-research-and-experimental-economics-china/">Research
                     
                   </a>
                 </li>
@@ -264,23 +394,48 @@
             
               
                 
-                <li class="nav-item ">
-                  <a class="nav-link"  href="/seminars/">Seminars
-                    
-                  </a>
-                </li>
-              
-            
-          
-            
-              
                 
-                <li class="nav-item active">
-                  <a class="nav-link" target="_blank" rel="noopener noreferrer" href="https://cedex-china.github.io/conference/">Conference
+                <li class="nav-item dropdown active">
+                  <a
+                    class="nav-link dropdown-toggle"
+                    href="#"
+                    id="navbarDropdown"
+                    role="button"
+                    data-nav-dropdown-toggle
+                    aria-haspopup="true"
+                    aria-expanded="false"
+                  >Events
                     
                       <span class="sr-only">(current)</span>
                     
                   </a>
+                  <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdown">
+                    
+                      
+                        <a
+                          class="dropdown-item "
+                          
+                          href="/seminars/"
+                        >Seminars</a>
+                      
+                    
+                      
+                        <a
+                          class="dropdown-item active"
+                          target="_blank" rel="noopener noreferrer"
+                          href="https://cedex-china.github.io/conference/"
+                        >Conference</a>
+                      
+                    
+                      
+                        <a
+                          class="dropdown-item "
+                          
+                          href="/summer-school/"
+                        >Summer School</a>
+                      
+                    
+                  </div>
                 </li>
               
             
@@ -290,17 +445,6 @@
                 
                 <li class="nav-item ">
                   <a class="nav-link" target="_blank" rel="noopener noreferrer" href="https://cedex-china.github.io/cedex-lab/">Lab
-                    
-                  </a>
-                </li>
-              
-            
-          
-            
-              
-                
-                <li class="nav-item ">
-                  <a class="nav-link"  href="/summer-school/">Summer School
                     
                   </a>
                 </li>
